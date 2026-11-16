@@ -89,9 +89,9 @@
       "session-manager-plugin"
       "sourcetree"
       "spotify"
-      "SuperCollider"
-      "obsidian"
-      "upscayl"
+      # "SuperCollider"
+      # "obsidian"
+      # "upscayl"
     ];
     masApps = {
       "Microsoft Remote Desktop" = 1295203466;
