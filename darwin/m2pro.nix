@@ -95,7 +95,7 @@
     ];
     masApps = {
       "Microsoft Remote Desktop" = 1295203466;
-      "Klack" = 6446206067;
+      # "Klack" = 6446206067;
       # "Xcode" = 497799835;
     };
   };
