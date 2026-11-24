@@ -48,6 +48,7 @@
       "fn"
       "fnm"
       "git-filter-repo"
+      "git-trim"
       "gitleaks"
       "ios-deploy"
       "killswitch"
