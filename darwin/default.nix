@@ -8,57 +8,51 @@
 #       └─ <host>.nix
 #
 
-{ inputs, nixpkgs, darwin, home-manager, ... }:
+{ inputs, vars, ... }:
 
 let
-  systemConfig = system: {
-    system = system;
-    pkgs = import nixpkgs {
+  mkHost =
+    { name
+    , system
+    , hostVars ? { }
+    , extraModules ? [ ]
+    }:
+    inputs.darwin.lib.darwinSystem {
       inherit system;
-      config.allowUnfree = true;
+
+      specialArgs = {
+        inherit inputs system;
+        vars = vars // { hostName = name; } // hostVars;
+      };
+
+      modules = [
+        { nixpkgs.config.allowUnfree = true; }
+        ./darwin-configuration.nix
+        inputs.home-manager.darwinModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+        }
+      ] ++ extraModules;
     };
-  };
 in
 {
-  MacBookM2Pro =
-    let
-      inherit (systemConfig "aarch64-darwin") system pkgs;
-      vars = {
-        user = "victor";
-      };
-    in
-    darwin.lib.darwinSystem {
-      inherit system;
-      specialArgs = { inherit inputs system pkgs vars; };
-      modules = [
-        ./darwin-configuration.nix
-        ./m2pro.nix
-        home-manager.darwinModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-        }
-      ];
+  MacBookM2Pro = mkHost {
+    name = "MacBookM2Pro";
+    system = "aarch64-darwin";
+    hostVars = {
+      user = "victor";
     };
+    extraModules = [ ./m2pro.nix ];
+  };
 
-  MacMini =
-    let
-      inherit (systemConfig "x86_64-darwin") system pkgs;
-      vars = {
-        user = "admin";
-      };
-    in
-    darwin.lib.darwinSystem {
-      inherit system;
-      specialArgs = { inherit inputs system pkgs vars; };
-      modules = [
-        ./darwin-configuration.nix
-        ./mini.nix
-        home-manager.darwinModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-        }
-      ];
-    };
+  # MacMini (Intel) is disabled: the machine now runs NixOS, see ./hosts/mini
+  # MacMini = mkHost {
+  #   name = "MacMini";
+  #   system = "x86_64-darwin";
+  #   hostVars = {
+  #     user = "admin";
+  #   };
+  #   extraModules = [ ./mini.nix ];
+  # };
 }

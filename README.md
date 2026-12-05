@@ -1,4 +1,27 @@
-Install `nix` and `nix-darwin`:
+# Dotfiles
+
+Nix flake for my machines, managed with [nix-darwin](https://github.com/LnL7/nix-darwin) (macOS), NixOS and [home-manager](https://github.com/nix-community/home-manager) (as a system module).
+
+| Host | OS | Flake output |
+| --- | --- | --- |
+| MacBook M2 Pro | macOS (aarch64) | `darwinConfigurations.MacBookM2Pro` |
+| Mac mini | NixOS (x86_64) | `nixosConfigurations.mini` |
+
+The old Intel macOS `MacMini` profile is disabled in `darwin/default.nix`.
+
+## Structure
+
+```
+flake.nix            # inputs, shared vars, outputs
+Makefile             # make switch / dry / check / update / clean
+darwin/              # macOS hosts (default.nix, darwin-configuration.nix, <host>.nix, modules/)
+hosts/               # NixOS hosts (default.nix, configuration.nix, <host>/)
+modules/             # NixOS modules (desktops, programs, services, ...), each with a default.nix
+```
+
+`nixpkgs` follows `nixos-unstable`; `home-manager` and `nix-darwin` follow their `master` branches and share that `nixpkgs`.
+
+## Install (macOS)
 
 ```sh
 # 1. Optionally, set the path to your custom certificate
@@ -11,24 +34,32 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 nix run nix-darwin -- switch --flake ".#MacBookM2Pro"
 ```
 
-How to apply nix-darwin configuration:
+## Install (NixOS mini)
 
 ```sh
-darwin-rebuild switch --flake ".#MacBookM2Pro"
+git clone <repo> /etc/nixos && cd /etc/nixos
+sudo nixos-rebuild switch --flake ".#mini"
 ```
 
-Update packages:
-    
-```sh
-nix flake update
+## Daily use
 
-darwin-rebuild switch --flake ".#MacBookM2Pro"
+`make` detects the platform and uses [nh](https://github.com/nix-community/nh). It reads the flake and host from `NH_DARWIN_FLAKE` (macOS) or `NH_OS_FLAKE` (NixOS), which are set in the system configuration. Open a new shell after the first rebuild to pick them up.
+
+```sh
+make            # list targets
+make dry        # preview what a switch would change
+make switch     # apply the configuration for this machine
+make check      # evaluate all flake outputs (nix flake check --no-build)
+make update     # update all flake inputs (or: make update CHANNEL=nixpkgs)
+make clean      # remove old generations, keep the last 5
 ```
 
-Cleanup unused packages:
+Equivalent plain commands:
 
 ```sh
-nix-collect-garbage -d
+darwin-rebuild switch --flake ".#MacBookM2Pro"   # macOS
+sudo nixos-rebuild switch --flake ".#mini"       # NixOS
+nix-collect-garbage -d                           # cleanup
 ```
 
 ## Troubleshooting
@@ -52,6 +83,6 @@ nix-collect-garbage -d
 
 ## References
 
-- [Nix-Darwin Fresh Install guide](https://github.com/MatthiasBenaets/nix-config/blob/master/darwin.org) by [Matthias Benaets](https://github.com/MatthiasBenaets)
+- [Nix-Darwin Fresh Install guide](https://github.com/MatthiasBenaets/nix-config/blob/vanilla/darwin.org) by [Matthias Benaets](https://github.com/MatthiasBenaets)
 - [Determinate Nix Installer](https://github.com/DeterminateSystems/nix-installer)
 - [nix-darwin](https://github.com/LnL7/nix-darwin)

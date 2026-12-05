@@ -2,6 +2,8 @@
 #  flake.nix *
 #   ├─ ./darwin
 #   │   └─ default.nix
+#   ├─ ./hosts
+#   │   └─ default.nix
 #   └─ ./nix
 #       └─ default.nix
 #
@@ -13,10 +15,17 @@
     {
       nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # Nix Packages (Default)
 
+      nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05"; # Nix Packages for the NixOS mini
+
       # User Environment Manager
       home-manager = {
         url = "github:nix-community/home-manager";
         inputs.nixpkgs.follows = "nixpkgs";
+      };
+
+      home-manager-stable = {
+        url = "github:nix-community/home-manager/release-26.05";
+        inputs.nixpkgs.follows = "nixpkgs-stable";
       };
 
       # MacOS Package Management
@@ -26,12 +35,22 @@
       };
     };
 
-  outputs = inputs @ { self, nixpkgs, home-manager, darwin, ... }: # Function telling flake which inputs to use
+  outputs = inputs @ { self, ... }: # Function telling flake which inputs to use
+    let
+      vars = {
+        user = "admin";
+      };
+    in
     {
       darwinConfigurations = (
         import ./darwin {
-          inherit (nixpkgs) lib;
-          inherit inputs nixpkgs home-manager darwin;
+          inherit inputs vars;
+        }
+      );
+
+      nixosConfigurations = (
+        import ./hosts {
+          inherit inputs vars;
         }
       );
 

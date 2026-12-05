@@ -27,7 +27,6 @@
       goreleaser
       jq
       jujutsu
-      just
       nh
       # slack
       vim
