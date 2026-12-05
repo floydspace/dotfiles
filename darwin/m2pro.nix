@@ -14,7 +14,7 @@
   system.primaryUser = "victor";
 
   environment = {
-    variables.NH_FLAKE = "/Users/victor/.dotfiles";
+    variables.NH_DARWIN_FLAKE = "/Users/victor/.dotfiles#MacBookM2Pro";
 
     systemPackages = with pkgs; [
       azure-cli

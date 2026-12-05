@@ -1,15 +1,13 @@
-host := "MacBookM2Pro"
-
 default:
   @just --list
 
 # Preview what a switch would change
 dry:
-  nh darwin switch . -H {{host}} --dry
+  nh darwin switch --dry
 
 # Apply the darwin configuration
 switch:
-  nh darwin switch . -H {{host}}
+  nh darwin switch
 
 # Update flake inputs
 update:
