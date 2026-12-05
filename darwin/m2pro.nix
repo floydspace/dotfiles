@@ -14,6 +14,8 @@
   system.primaryUser = "victor";
 
   environment = {
+    variables.NH_FLAKE = "/Users/victor/.dotfiles";
+
     systemPackages = with pkgs; [
       azure-cli
       bun
@@ -25,6 +27,7 @@
       goreleaser
       jq
       jujutsu
+      just
       nh
       # slack
       vim
