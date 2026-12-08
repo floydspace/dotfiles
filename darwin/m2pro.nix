@@ -29,6 +29,7 @@
       jujutsu
       nh
       # slack
+      t3code
       vim
       # zoom-us
     ];
