@@ -54,6 +54,8 @@
         }
       );
 
+    # Disabled: standalone home-manager is only for machines without NixOS/nix-darwin.
+    # Here home-manager runs as a module of each host, so ./nix does not exist.
     #   homeConfigurations = (
     #     import ./nix {
     #       inherit (nixpkgs) lib;

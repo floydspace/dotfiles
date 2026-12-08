@@ -10,6 +10,8 @@
 { pkgs, vars, ... }:
 
 {
+  imports = [ ./modules/ai-tools.nix ];
+
   # Set the primary user for this device
   system.primaryUser = "victor";
 
@@ -29,7 +31,6 @@
       jujutsu
       nh
       # slack
-      t3code
       vim
       # zoom-us
     ];
@@ -83,7 +84,6 @@
     #   "docker-toolbox"
     #   "google-chrome"
       "bruno"
-      "copilot-cli"
       "drawio"
       "figma"
       "git-credential-manager"
