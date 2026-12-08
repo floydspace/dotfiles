@@ -13,6 +13,7 @@
 {
   home-manager.users.${vars.user}.home.packages = with pkgs; [
     # github-copilot-app # Disabled by corporate admin
+    opencode-desktop
     t3code
   ];
 
