@@ -12,7 +12,7 @@
 
 {
   home-manager.users.${vars.user}.home.packages = with pkgs; [
-    github-copilot-app
+    # github-copilot-app # Disabled by corporate admin
     t3code
   ];
 
