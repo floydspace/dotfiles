@@ -55,6 +55,7 @@ The layout follows [MatthiasBenaets/nix-config](https://github.com/MatthiasBenae
 make            # list targets
 make dry        # preview what a switch would change
 make switch     # apply the configuration for this machine
+make rollback   # switch back to the previous generation
 make check      # nix flake check --no-build (evaluates all hosts)
 make update     # update all flake inputs (or: make update CHANNEL=nixpkgs)
 make clean      # remove old generations, keep the last 5

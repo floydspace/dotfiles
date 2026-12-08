@@ -49,6 +49,7 @@ sudo nixos-rebuild switch --flake ".#mini"
 make            # list targets
 make dry        # preview what a switch would change
 make switch     # apply the configuration for this machine
+make rollback   # switch back to the previous generation
 make check      # evaluate all flake outputs (nix flake check --no-build)
 make update     # update all flake inputs (or: make update CHANNEL=nixpkgs)
 make clean      # remove old generations, keep the last 5

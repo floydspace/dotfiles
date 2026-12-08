@@ -27,6 +27,14 @@ switch: ## Apply the configuration for this machine
 dry: ## Preview what a switch would change
 	nh $(NH_CMD) switch --dry
 
+.PHONY: rollback
+rollback: ## Switch back to the previous generation
+ifeq ($(NH_CMD),darwin)
+	sudo darwin-rebuild switch --rollback
+else
+	nh os rollback
+endif
+
 .PHONY: check
 check: ## Evaluate all flake outputs without building
 	nix flake check --no-build
