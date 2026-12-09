@@ -19,7 +19,7 @@
     variables.NH_DARWIN_FLAKE = "/Users/victor/.dotfiles#MacBookM2Pro";
 
     systemPackages = with pkgs; [
-      azure-cli
+      (azure-cli.withExtensions [ azure-cli.extensions.azure-devops ])
       bun
       deno
       # direnv # There is some issue with zsh config
