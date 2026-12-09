@@ -19,7 +19,12 @@
     variables.NH_DARWIN_FLAKE = "/Users/victor/.dotfiles#MacBookM2Pro";
 
     systemPackages = with pkgs; [
-      (azure-cli.withExtensions [ azure-cli.extensions.azure-devops ])
+      # keyring is added because the extension tries to pip install it into the read-only store
+      (azure-cli.withExtensions [
+        (azure-cli.extensions.azure-devops.overridePythonAttrs (old: {
+          propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [ python3Packages.keyring ];
+        }))
+      ])
       bun
       deno
       # direnv # There is some issue with zsh config
