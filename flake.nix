@@ -4,6 +4,8 @@
 #   │   └─ default.nix
 #   ├─ ./hosts
 #   │   └─ default.nix
+#   ├─ ./overlays
+#   │   └─ t3code.nix
 #   └─ ./nix
 #       └─ default.nix
 #
@@ -37,6 +39,10 @@
 
   outputs = inputs @ { self, ... }: # Function telling flake which inputs to use
     let
+      overlays = [
+        (import ./overlays/t3code.nix { inherit inputs; })
+      ];
+
       vars = {
         user = "admin";
       };
@@ -44,7 +50,7 @@
     {
       darwinConfigurations = (
         import ./darwin {
-          inherit inputs vars;
+          inherit inputs overlays vars;
         }
       );
 

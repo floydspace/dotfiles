@@ -8,7 +8,7 @@
 #       └─ <host>.nix
 #
 
-{ inputs, vars, ... }:
+{ inputs, overlays, vars, ... }:
 
 let
   mkHost =
@@ -27,6 +27,7 @@ let
 
       modules = [
         { nixpkgs.config.allowUnfree = true; }
+        { nixpkgs.overlays = overlays; }
         ./darwin-configuration.nix
         inputs.home-manager.darwinModules.home-manager
         {
