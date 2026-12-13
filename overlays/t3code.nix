@@ -11,11 +11,11 @@
 final: prev: {
   t3code = prev.stdenvNoCC.mkDerivation rec {
     pname = "t3code";
-    version = "0.1.16-nightly.20261211.6068";
+    version = "0.1.17-nightly.20261213.6158";
 
     src = prev.fetchurl {
       url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-arm64.dmg";
-      hash = "sha256-E0ByXxJUmbBYDks8mNc3Sv4BBB0S9Px5+OlsbLLlMuw=";
+      hash = "sha256-Fe/WJduN0R34ZcP/Xdmpam1B4X2JMLOL1GPYshwyAU8=";
     };
 
     nativeBuildInputs = [ prev.undmg ];
