@@ -55,7 +55,6 @@
       "ffmpeg"
       "flyctl"
       "fn"
-      "fnm"
       "git-filter-repo"
       "git-trim"
       "gitleaks"

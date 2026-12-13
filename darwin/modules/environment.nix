@@ -39,6 +39,8 @@
       "$ANDROID_HOME/emulator"
       "$ANDROID_HOME/platform-tools"
       "$PNPM_HOME"
+      # Default fnm Node for non-interactive shells (agents); interactive shells override via fnm env
+      "$FNM_DIR/aliases/default/bin"
     ];
   };
 }

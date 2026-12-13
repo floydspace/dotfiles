@@ -15,40 +15,16 @@
 {
   home-manager.users.${vars.user} = {
     home.packages = with pkgs; [
+      fnm     # Fast Node Manager
       rustup  # Rust toolchain manager
       zig     # Zig programming language
     ];
     
     programs.zsh.initContent = ''
-      # FNM (Fast Node Manager) - 40x faster than NVM
-      # --use-on-cd: auto-switch on directory change
-      eval "$(fnm env --use-on-cd)"
-      
-      # FNM: Revert to default when leaving .nvmrc directories
-      # This hook checks parent directories to maintain version when cd-ing deeper
-      _fnm_autoload_hook() {
-        # Search for .nvmrc or .node-version in current and parent directories
-        local dir="$PWD"
-        while [[ "$dir" != "/" ]]; do
-          if [[ -f "$dir/.nvmrc" || -f "$dir/.node-version" ]]; then
-            # Found version file in current or parent directory
-            fnm use --silent-if-unchanged 2>/dev/null
-            return 0
-          fi
-          dir="$(dirname "$dir")"
-        done
-        
-        # No version file found in tree, revert to default
-        if [[ -e "$FNM_DIR/aliases/default" ]]; then
-          local current_version=$(fnm current 2>/dev/null)
-          local default_version=$(basename "$(dirname "$(readlink "$FNM_DIR/aliases/default")")")
-          if [[ "$current_version" != "$default_version" ]]; then
-            fnm use default --silent-if-unchanged 2>/dev/null || true
-          fi
-        fi
-      }
-      autoload -U add-zsh-hook
-      add-zsh-hook chpwd _fnm_autoload_hook
+      # FNM (Fast Node Manager)
+      # --use-on-cd: switch on cd, reverts to default outside version-file dirs
+      # --version-file-strategy=recursive: look in parent dirs for .nvmrc/.node-version
+      eval "$(fnm env --use-on-cd --version-file-strategy=recursive)"
       
       # Pyenv initialization
       export PYENV_ROOT="$HOME/.pyenv"
