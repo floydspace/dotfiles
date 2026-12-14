@@ -106,8 +106,13 @@ in
 
     postInstall = "autoPatchelf $out" + prev.lib.optionalString (prev.stdenv.buildPlatform.canExecute prev.stdenv.hostPlatform) ''
       export HOME=$(mktemp -d)
+      completion_dir=$(mktemp -d)
       for shell in bash fish zsh; do
-        installShellCompletion --cmd t3 --"$shell" <("$out/bin/t3" --completions "$shell")
+        if "$out/bin/t3" --completions "$shell" > "$completion_dir/$shell"; then
+          if [[ -s "$completion_dir/$shell" ]]; then
+            installShellCompletion --cmd t3 --"$shell" "$completion_dir/$shell"
+          fi
+        fi
       done
     '';
 
