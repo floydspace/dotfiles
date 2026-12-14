@@ -70,7 +70,7 @@ in
   opencode-desktop =
     if isDarwin then desktopDarwin else prev.opencode-desktop.override { opencode = prev.opencode; };
 
-  opencode = prev.stdenvNoCC.mkDerivation {
+  opencode = prev.stdenvNoCC.mkDerivation ({
     pname = "opencode";
     inherit version;
 
@@ -112,7 +112,7 @@ in
       runHook postInstall
     '';
 
-    postInstall = prev.lib.optionalString (prev.stdenv.buildPlatform.canExecute prev.stdenv.hostPlatform) ''
+    postInstall = prev.lib.optionalString (!isDarwin) "autoPatchelf $out" + prev.lib.optionalString (prev.stdenv.buildPlatform.canExecute prev.stdenv.hostPlatform) ''
       export HOME=$(mktemp -d)
       installShellCompletion --cmd opencode \
         --bash <($out/bin/opencode --completions bash) \
@@ -138,5 +138,8 @@ in
       sourceProvenance = [ prev.lib.sourceTypes.binaryNativeCode ];
       mainProgram = "opencode";
     };
-  };
+  } // prev.lib.optionalAttrs (!isDarwin) {
+    # autoPatchelfHook would only run after postFixup, so patch in postInstall to be able to run the binary
+    dontAutoPatchelf = true;
+  });
 }

@@ -101,7 +101,10 @@ in
       runHook postInstall
     '';
 
-    postInstall = prev.lib.optionalString (prev.stdenv.buildPlatform.canExecute prev.stdenv.hostPlatform) ''
+    # autoPatchelfHook would only run after postFixup, so patch here to be able to run t3
+    dontAutoPatchelf = true;
+
+    postInstall = "autoPatchelf $out" + prev.lib.optionalString (prev.stdenv.buildPlatform.canExecute prev.stdenv.hostPlatform) ''
       export HOME=$(mktemp -d)
       for shell in bash fish zsh; do
         installShellCompletion --cmd t3 --"$shell" <("$out/bin/t3" --completions "$shell")
