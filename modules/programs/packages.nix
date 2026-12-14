@@ -10,6 +10,8 @@
     wget
     htop
     tcpdump
+    opencode
+    t3code
   ];
 
   programs.nix-ld.enable = true;

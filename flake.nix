@@ -5,6 +5,7 @@
 #   ├─ ./hosts
 #   │   └─ default.nix
 #   ├─ ./overlays
+#   │   ├─ opencode.nix
 #   │   └─ t3code.nix
 #   └─ ./nix
 #       └─ default.nix
@@ -41,6 +42,7 @@
     let
       overlays = [
         (import ./overlays/t3code.nix { inherit inputs; })
+        (import ./overlays/opencode.nix { inherit inputs; })
       ];
 
       vars = {
@@ -56,7 +58,7 @@
 
       nixosConfigurations = (
         import ./hosts {
-          inherit inputs vars;
+          inherit inputs overlays vars;
         }
       );
 

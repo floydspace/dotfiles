@@ -64,7 +64,6 @@
       "mas"
       # "mcfly" # Now managed by Nix in shell.nix
       "oci-cli"
-      "anomalyco/tap/opencode-v2"
       "rbenv"
       "ruby"
       "scrcpy"

@@ -9,7 +9,7 @@
 #           └─ default.nix
 #
 
-{ inputs, vars, ... }:
+{ inputs, overlays, vars, ... }:
 
 let
   # Hosts use unstable by default; pass pkgsInput/hmInput to pin a host to another release
@@ -31,6 +31,7 @@ let
 
       modules = [
         { nixpkgs.config.allowUnfree = true; }
+        { nixpkgs.overlays = overlays; }
         ./configuration.nix
         hmInput.nixosModules.home-manager
         {
