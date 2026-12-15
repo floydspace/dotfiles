@@ -34,7 +34,7 @@
     PermitRootLogin = "prohibit-password";
     AllowUsers = [ "admin" ];
   };
-  networking.firewall.allowedTCPPorts = [ 22 8080 ];
+  networking.firewall.allowedTCPPorts = [ 22 8080 3773 ]; # 3773: T3 Code LAN access
 
   environment.variables.NH_OS_FLAKE = "/etc/nixos#mini";
 
