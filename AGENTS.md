@@ -4,6 +4,15 @@ This is a **Nix-based system configuration repository** using flakes. It manages
 machine with `nix-darwin` and a Mac mini running NixOS, with `home-manager` as a system module.
 All configuration is declarative using the Nix expression language.
 
+## Critical Rules
+
+- **NEVER run any `switch` command.** Do not run `make switch`, `nh os switch`,
+  `nh darwin switch`, `nixos-rebuild switch`, `darwin-rebuild switch`, or any
+  equivalent command that builds and activates a configuration. This rule
+  overrides every other instruction in this file that suggests applying or
+  activating a configuration. Only edit configuration files and validate with
+  `make check` and `make dry`. The user applies changes themselves.
+
 ## Repository Structure
 
 ```
@@ -179,7 +188,7 @@ refactor: align flake, darwin and hosts with mkHost pattern
 2. Add to the appropriate place:
    - macOS: `darwin/m2pro.nix` (machine specific) or `darwin/darwin-configuration.nix` (shared)
    - NixOS: `modules/programs/packages.nix` or the host's `hosts/<host>/default.nix`
-3. Preview with `make dry`, then apply with `make switch`
+3. Preview with `make dry` (do **not** apply; see Critical Rules)
 4. Commit with `fix:` prefix
 
 ### Adding a New Host
@@ -199,7 +208,7 @@ refactor: align flake, darwin and hosts with mkHost pattern
 
 ### Updating Dependencies
 1. Run `make update` (or `make update CHANNEL=<input>` for one input)
-2. Run `make dry`, then `make switch`
+2. Run `make dry` (do **not** apply; see Critical Rules)
 3. Test that the system still works correctly
 4. Commit with `chore:` prefix
 
@@ -222,7 +231,7 @@ No explicit error handling in Nix config files. Common issues:
 
 1. **Keep configurations modular**: Use `modules/` (NixOS) and `darwin/modules/` (macOS) for reusable configs
 2. **Document workarounds**: Add comments for packages that don't work in Nix
-3. **Test before committing**: Run `make check`, then apply with `make switch` before committing
+3. **Test before committing**: Run `make check` and `make dry` (do **not** apply; see Critical Rules)
 4. **Maintain flake.lock**: Commit lock file updates separately from feature changes
 5. **Use shared configs**: Put common settings in `darwin/darwin-configuration.nix` or `hosts/configuration.nix`
 6. **Machine-specific only**: Keep machine-specific packages in the host file (`m2pro.nix`, `hosts/mini/default.nix`)

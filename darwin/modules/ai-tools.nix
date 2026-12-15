@@ -19,6 +19,23 @@
       t3code
     ];
 
+    # The t3 package is installed above; Home Manager only manages its settings.
+    programs.t3code = {
+      enable = true;
+      package = null;
+      userSettings = {
+        addProjectBaseDirectory = "~/Projects";
+        ghqCloneLayout = true;
+        providerInstances = {
+          opencode = {
+            driver = "opencode";
+            enabled = true;
+            usageAccess = "allowed";
+          };
+        };
+      };
+    };
+
     # t3 launcher written by the T3 Code desktop app
     home.sessionPath = [ "$HOME/.t3/bin" ];
   };

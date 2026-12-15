@@ -10,6 +10,7 @@
     wget
     htop
     tcpdump
+    # TODO(mini): move opencode/t3code to Home Manager packages (like darwin/modules/ai-tools.nix)
     opencode
     t3code
   ];
