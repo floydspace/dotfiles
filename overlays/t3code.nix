@@ -13,17 +13,17 @@
 
 final: prev:
 let
-  version = "0.1.17-nightly.20261214.6195";
+  version = "0.1.17-nightly.20261215.6253";
   isDarwin = prev.stdenv.hostPlatform.isDarwin;
 
   assets = {
     aarch64-darwin = {
       file = "T3-Code-${version}-arm64.dmg";
-      hash = "sha256-ZvfdaFABjKC9OSrYIU7nXgA7bnth0Op0kdKnwdphloY=";
+      hash = "sha256-2YCUKg0QmNUOhEDPbmXfjdkbBqZ36eOg0HeCoTe636c=";
     };
     x86_64-linux = {
       file = "t3-${version}-linux-x64.tar.gz";
-      hash = "sha256-sNLa2OytH36QeUSUyrz1z80zCvkr5Tj/7qNj07rxrAc=";
+      hash = "sha256-Xuy1NQth8jRjzqGVbMSvrDjK4XYpP9ZRkjg1XCrzFwI=";
     };
   };
   asset = assets.${prev.stdenv.hostPlatform.system} or (throw "t3code overlay: unsupported system");
@@ -51,7 +51,7 @@ in
       mainProgram = "t3";
     };
   } // (if isDarwin then {
-    nativeBuildInputs = [ prev.undmg ];
+    nativeBuildInputs = [ prev.undmg prev.installShellFiles ];
 
     sourceRoot = ".";
 
@@ -62,12 +62,22 @@ in
       runHook postInstall
     '';
 
+    # The app bundles the t3 CLI; run it as plain Node to generate the completions
+    postInstall = ''
+      export HOME=$(mktemp -d)
+      app="$(echo $PWD/*.app)"
+      for shell in bash fish zsh; do
+        ELECTRON_RUN_AS_NODE=1 "$app/Contents/MacOS/"* \
+          "$app/Contents/Resources/app.asar/apps/server/dist/bin.mjs" --completions "$shell" > "$shell.completion"
+        installShellCompletion --cmd t3 --"$shell" "$shell.completion"
+      done
+    '';
+
     # The app is signed; do not let fixup modify the bundle
     dontFixup = true;
   } else {
     nativeBuildInputs = [
       prev.autoPatchelfHook
-      prev.installShellFiles
       prev.makeBinaryWrapper
     ];
 
@@ -99,21 +109,6 @@ in
         --set-default T3CODE_RESOURCE_MONITOR_PATH $out/libexec/t3code/resource-monitor/linux-x64/t3-resource-monitor
 
       runHook postInstall
-    '';
-
-    # autoPatchelfHook would only run after postFixup, so patch here to be able to run t3
-    dontAutoPatchelf = true;
-
-    postInstall = "autoPatchelf $out" + prev.lib.optionalString (prev.stdenv.buildPlatform.canExecute prev.stdenv.hostPlatform) ''
-      export HOME=$(mktemp -d)
-      completion_dir=$(mktemp -d)
-      for shell in bash fish zsh; do
-        if "$out/bin/t3" --completions "$shell" > "$completion_dir/$shell"; then
-          if [[ -s "$completion_dir/$shell" ]]; then
-            installShellCompletion --cmd t3 --"$shell" "$completion_dir/$shell"
-          fi
-        fi
-      done
     '';
 
     dontStrip = true;

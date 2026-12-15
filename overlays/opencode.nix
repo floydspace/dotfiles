@@ -70,7 +70,7 @@ in
   opencode-desktop =
     if isDarwin then desktopDarwin else prev.opencode-desktop.override { opencode = prev.opencode; };
 
-  opencode = prev.stdenvNoCC.mkDerivation ({
+  opencode = prev.stdenvNoCC.mkDerivation {
     pname = "opencode";
     inherit version;
 
@@ -112,19 +112,19 @@ in
       runHook postInstall
     '';
 
-    postInstall = prev.lib.optionalString (!isDarwin) "autoPatchelf $out" + prev.lib.optionalString (prev.stdenv.buildPlatform.canExecute prev.stdenv.hostPlatform) ''
+    # Completions need to run the binary at build time; on Linux that fails in the sandbox, so Darwin only
+    postInstall = prev.lib.optionalString (isDarwin && prev.stdenv.buildPlatform.canExecute prev.stdenv.hostPlatform) ''
       export HOME=$(mktemp -d)
-      completion_dir=$(mktemp -d)
-      for shell in bash zsh fish; do
-        if "$out/bin/opencode" --completions "$shell" > "$completion_dir/$shell"; then
-          if [[ -s "$completion_dir/$shell" ]]; then
-            installShellCompletion --cmd opencode --"$shell" "$completion_dir/$shell"
-          fi
-        fi
-      done
+      installShellCompletion --cmd opencode \
+        --bash <($out/bin/opencode --completions bash) \
+        --zsh <($out/bin/opencode --completions zsh) \
+        --fish <($out/bin/opencode --completions fish)
     '';
 
-    doInstallCheck = false;
+    nativeInstallCheckInputs = [ prev.versionCheckHook prev.writableTmpDirAsHomeHook ];
+    doInstallCheck = true;
+    versionCheckKeepEnvironment = [ "HOME" "OPENCODE_DISABLE_MODELS_FETCH" ];
+    versionCheckProgramArg = "--version";
 
     # The bun-compiled binary embeds its payload; stripping or fixup breaks it
     dontStrip = true;
@@ -139,8 +139,5 @@ in
       sourceProvenance = [ prev.lib.sourceTypes.binaryNativeCode ];
       mainProgram = "opencode";
     };
-  } // prev.lib.optionalAttrs (!isDarwin) {
-    # autoPatchelfHook would only run after postFixup, so patch in postInstall to be able to run the binary
-    dontAutoPatchelf = true;
-  });
+  };
 }
