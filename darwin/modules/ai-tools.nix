@@ -40,11 +40,22 @@
     home.sessionPath = [ "$HOME/.t3/bin" ];
   };
 
-  # The prebuilt app has no telemetry setting; the env var is read at startup
-  launchd.user.envVariables.T3CODE_TELEMETRY_ENABLED = "false";
-
-  # The app lives in the read-only Nix store, so update it via overlays/t3code.nix
-  launchd.user.envVariables.T3CODE_DISABLE_AUTO_UPDATE = "true";
+  # launchd.user.envVariables only runs `launchctl setenv` during activation, so the
+  # values are lost on reboot. This agent sets them again on every login.
+  # - The prebuilt app has no telemetry setting; the env var is read at startup
+  # - The app lives in the read-only Nix store, so update it via overlays/t3code.nix
+  # - nixpkgs needs no switch because its source build is unpackaged and has no update feed;
+  #   the prebuilt signed app here does, so the env var is the only off switch
+  # - Known limitation: an app restored at login before this agent runs misses the
+  #   variables and keeps its updater on; quit and relaunch T3 Code to fix it
+  launchd.user.agents.t3code-env.serviceConfig = {
+    ProgramArguments = [
+      "/bin/sh"
+      "-c"
+      "launchctl setenv T3CODE_TELEMETRY_ENABLED false && launchctl setenv T3CODE_DISABLE_AUTO_UPDATE true"
+    ];
+    RunAtLoad = true;
+  };
 
   homebrew.casks = [ "copilot-cli" ];
 }
