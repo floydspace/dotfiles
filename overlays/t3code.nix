@@ -13,17 +13,17 @@
 
 final: prev:
 let
-  version = "0.1.17-nightly.20261216.6329";
+  version = "0.1.17-nightly.20261217.6360";
   isDarwin = prev.stdenv.hostPlatform.isDarwin;
 
   assets = {
     aarch64-darwin = {
       file = "T3-Code-${version}-arm64.dmg";
-      hash = "sha256-jGlyZzmWOXR/m5np3Zjn6EafdZ5hXyhDIsi5e6QqXRM=";
+      hash = "sha256-rp1cWRXokbJGpj9wY7Dk+IcUvoQ/iaVAe9EQpKugX9s=";
     };
     x86_64-linux = {
       file = "t3-${version}-linux-x64.tar.gz";
-      hash = "sha256-Brn/RWUVLzuZFQ5VbzjnxTINnwXDvJugRsxhO1le5Zg=";
+      hash = "sha256-kAxMb65nEpaQiTK4DGDtZzouGmC3F0PeDwQxBXqxOTc=";
     };
   };
   asset = assets.${prev.stdenv.hostPlatform.system} or (throw "t3code overlay: unsupported system");
