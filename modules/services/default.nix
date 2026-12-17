@@ -10,4 +10,5 @@
 [
   ./vpn.nix
   ./samba.nix
+  ./t3code.nix
 ]
