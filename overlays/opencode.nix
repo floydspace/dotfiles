@@ -11,17 +11,17 @@
 
 final: prev:
 let
-  version = "2.5.1";
+  version = "2.6.0";
   isDarwin = prev.stdenv.hostPlatform.isDarwin;
 
   assets = {
     aarch64-darwin = {
       file = "opencode-darwin-arm64.zip";
-      hash = "sha256-8kuxfHF2qQZIJ7UJjZU1g67U34mwFDKumav+PmBo5co=";
+      hash = "sha256-53Z2sCbKwG+KmGa6nbxg+q9hRjIBE8/7Fz6Wai9MLqU=";
     };
     x86_64-linux = {
       file = "opencode-linux-x64.tar.gz";
-      hash = "sha256-RPufs95hHJjqQqH1tfwBaVIET2mvr9OSuG+Ge2QpHe8=";
+      hash = "sha256-FA/JVWGjL1J80lCLXkkp3wgMIY1Jhl6Lh+EWduDVRUE=";
     };
   };
   asset = assets.${prev.stdenv.hostPlatform.system} or (throw "opencode overlay: unsupported system");
@@ -36,10 +36,17 @@ let
 
     src = prev.fetchurl {
       url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-mac-arm64.dmg";
-      hash = "sha256-oMW3mBobAm2Ci6CWfhavYt94MRxMsc4gzVIG7olyY2w=";
+      hash = "sha256-TLoc6EZB4RnT7BbEThVBLK8KhtZTDKEok6vF6vbfaPk=";
     };
 
-    nativeBuildInputs = [ prev.undmg prev.makeBinaryWrapper ];
+    # Since 2.6.0 the dmg is APFS, which undmg cannot unpack
+    nativeBuildInputs = [ prev._7zz prev.makeBinaryWrapper ];
+
+    unpackPhase = ''
+      runHook preUnpack
+      7zz x -snld -y $src
+      runHook postUnpack
+    '';
 
     sourceRoot = ".";
 
