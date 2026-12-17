@@ -35,6 +35,7 @@
     AllowUsers = [ "admin" ];
   };
   networking.firewall.allowedTCPPorts = [ 22 8080 3773 ]; # 3773: T3 Code LAN access
+  systemd.services.NetworkManager-wait-online.enable = false;
 
   environment.variables.NH_OS_FLAKE = "/etc/nixos#mini";
 
