@@ -11,17 +11,17 @@
 
 final: prev:
 let
-  version = "2.6.0";
+  version = "2.6.3";
   isDarwin = prev.stdenv.hostPlatform.isDarwin;
 
   assets = {
     aarch64-darwin = {
       file = "opencode-darwin-arm64.zip";
-      hash = "sha256-53Z2sCbKwG+KmGa6nbxg+q9hRjIBE8/7Fz6Wai9MLqU=";
+      hash = "sha256-cccFERKtGf4tTtfENR/lx3GAp0y+aTcqtDqzxl3+304=";
     };
     x86_64-linux = {
       file = "opencode-linux-x64.tar.gz";
-      hash = "sha256-FA/JVWGjL1J80lCLXkkp3wgMIY1Jhl6Lh+EWduDVRUE=";
+      hash = "sha256-JpWf1m2WxdkkHTCHJamKv97OGTcXQZj1pABBiy9KfTA=";
     };
   };
   asset = assets.${prev.stdenv.hostPlatform.system} or (throw "opencode overlay: unsupported system");
@@ -36,7 +36,7 @@ let
 
     src = prev.fetchurl {
       url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-mac-arm64.dmg";
-      hash = "sha256-TLoc6EZB4RnT7BbEThVBLK8KhtZTDKEok6vF6vbfaPk=";
+      hash = "sha256-cXXCJYlgL5XUczO3RZTyRe9yW0BREqF6LQMmDIj9dXQ=";
     };
 
     # Since 2.6.0 the dmg is APFS, which undmg cannot unpack
