@@ -57,5 +57,16 @@
     RunAtLoad = true;
   };
 
+  # Keep T3 Code in the Dock. The entry points at the store path instead of the Home Manager
+  # symlink, which would show an alias arrow. Each switch repoints it to the new version.
+  # --replacing swaps an existing entry in place (keeping its position) and adds one at the
+  # end if missing.
+  system.activationScripts.postActivation.text = ''
+    echo "pinning T3 Code to the Dock..." >&2
+    sudo -u ${vars.user} -H ${pkgs.dockutil}/bin/dockutil \
+      --add "${pkgs.t3code}/Applications/T3 Code (Nightly).app" \
+      --replacing "T3 Code (Nightly)" || true
+  '';
+
   homebrew.casks = [ "copilot-cli" ];
 }
