@@ -69,13 +69,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1797934729,
-        "narHash": "sha256-GHx3VdS4CcD8n11fntF/L1UPS0xalKcVm+GHQZJ3xFI=",
-        "ref": "refs/heads/main",
-        "rev": "3639419a94b60972c20e7d03d77ac10c0136767f",
-        "revCount": 3,
-        "type": "git",
-        "url": "file:///Users/victor/Projects/github.com/floydspace/nix-packages"
+        "lastModified": 1797936321,
+        "narHash": "sha256-XEbuFLEyjMjfM/g0kJcwagrCwKqfe/ed8vHYLN/smi0=",
+        "owner": "floydspace",
+        "repo": "nix-packages",
+        "rev": "00d14fe37bb16f3da1c8994c3546394cb6f4d199",
+        "type": "github"
       },
       "original": {
         "owner": "floydspace",
