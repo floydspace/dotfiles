@@ -82,6 +82,20 @@ nix-collect-garbage -d                           # cleanup
   sudo launchctl kickstart -k system/org.nixos.nix-daemon
   ```
 
+- Builds fail to fetch from git (e.g. `fetchgit`) with `SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)`, even though downloads from the binary cache work:
+
+  The build users (`_nixbld*`) cannot read a certificate stored in your home directory, so nixpkgs silently falls back to its bundled CA list. Keep a copy in a world-readable location and point Nix at it:
+  ```sh
+  sudo mkdir -p /etc/nix/certs
+  sudo cp /path/to/your/certificate.crt /etc/nix/certs/ca.crt
+  sudo chmod 644 /etc/nix/certs/ca.crt
+  ```
+  Set `ssl-cert-file = /etc/nix/certs/ca.crt` in `/etc/nix/nix.conf` and `NIX_SSL_CERT_FILE` (plus `NIX_GIT_SSL_CAINFO`, if needed) in `/Library/LaunchDaemons/org.nixos.nix-daemon.plist`, then reload the daemon:
+  ```sh
+  sudo launchctl bootout system/org.nixos.nix-daemon
+  sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+  ```
+
 ## References
 
 - [Nix-Darwin Fresh Install guide](https://github.com/MatthiasBenaets/nix-config/blob/vanilla/darwin.org) by [Matthias Benaets](https://github.com/MatthiasBenaets)

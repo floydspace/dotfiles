@@ -43,7 +43,7 @@
   # launchd.user.envVariables only runs `launchctl setenv` during activation, so the
   # values are lost on reboot. This agent sets them again on every login.
   # - The prebuilt app has no telemetry setting; the env var is read at startup
-  # - The app lives in the read-only Nix store, so update it via overlays/t3code.nix
+  # - The app lives in the read-only Nix store, so update it via the nix-packages input
   # - nixpkgs needs no switch because its source build is unpackaged and has no update feed;
   #   the prebuilt signed app here does, so the env var is the only off switch
   # - Known limitation: an app restored at login before this agent runs misses the

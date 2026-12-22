@@ -1,14 +1,8 @@
 #
 #  flake.nix *
-#   ├─ ./darwin
-#   │   └─ default.nix
-#   ├─ ./hosts
-#   │   └─ default.nix
-#   ├─ ./overlays
-#   │   ├─ opencode.nix
-#   │   └─ t3code.nix
-#   └─ ./nix
-#       └─ default.nix
+#   ├─ ./darwin/default.nix
+#   ├─ ./hosts/default.nix
+#   └─ ./nix/default.nix (disabled; standalone Home Manager)
 #
 
 {
@@ -19,6 +13,12 @@
       nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # Nix Packages (Default)
 
       nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05"; # Nix Packages for the NixOS mini
+
+      # Personal package collection (OpenCode, T3 Code), applied as an overlay
+      nix-packages = {
+        url = "github:floydspace/nix-packages";
+        inputs.nixpkgs.follows = "nixpkgs";
+      };
 
       # User Environment Manager
       home-manager = {
@@ -41,8 +41,9 @@
   outputs = inputs @ { self, ... }: # Function telling flake which inputs to use
     let
       overlays = [
-        (import ./overlays/t3code.nix { inherit inputs; })
-        (import ./overlays/opencode.nix { inherit inputs; })
+        inputs.nix-packages.overlays.default
+        # Use the nightly channel of T3 Code
+        (final: prev: { t3code = prev.t3code.override { channel = "nightly"; }; })
       ];
 
       vars = {

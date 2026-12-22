@@ -62,6 +62,27 @@
         "type": "github"
       }
     },
+    "nix-packages": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797934729,
+        "narHash": "sha256-GHx3VdS4CcD8n11fntF/L1UPS0xalKcVm+GHQZJ3xFI=",
+        "ref": "refs/heads/main",
+        "rev": "3639419a94b60972c20e7d03d77ac10c0136767f",
+        "revCount": 3,
+        "type": "git",
+        "url": "file:///Users/victor/Projects/github.com/floydspace/nix-packages"
+      },
+      "original": {
+        "owner": "floydspace",
+        "repo": "nix-packages",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796087880,
@@ -99,6 +120,7 @@
         "darwin": "darwin",
         "home-manager": "home-manager",
         "home-manager-stable": "home-manager-stable",
+        "nix-packages": "nix-packages",
         "nixpkgs": "nixpkgs",
         "nixpkgs-stable": "nixpkgs-stable"
       }
