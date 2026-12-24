@@ -71,30 +71,29 @@ nix-collect-garbage -d                           # cleanup
   ```
   It happened on my M2 Pro Macbook. I had to explicitly set the `system` to `aarch64-darwin` in `/etc/nix/nix.conf`
 
-- Failed to download from remote due to certificate error:
+- Downloads or git fetches fail with a certificate error, depending on the network:
   ```sh
   warning: error: unable to download 'https://cache.nixos.org/8n8a23azcm8smr1q6xk77jb2pgxa518f.narinfo': SSL peer certificate or SSH remote key was not OK (60); retrying in 310 ms
+  error: SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
   ```
-  I had to explicitly set the path to my employer's certificate (which is enforced or my laptop) as `ssl-cert-file` in `/etc/nix/nix.conf` and as `NIX_SSL_CERT_FILE` in `/Library/LaunchDaemons/org.nixos.nix-daemon.plist`.
+  A corporate network can re-sign HTTPS with the employer's own root CA, while other networks serve public certificates. Nix trusts only one bundle, so a bundle with just the employer's root fails everywhere else, and one with just public CAs fails at work.
 
-  Then, I had to restart the `nix-daemon` service:
-  ```sh
-  sudo launchctl kickstart -k system/org.nixos.nix-daemon
-  ```
-
-- Builds fail to fetch from git (e.g. `fetchgit`) with `SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)`, even though downloads from the binary cache work:
-
-  The build users (`_nixbld*`) cannot read a certificate stored in your home directory, so nixpkgs silently falls back to its bundled CA list. Keep a copy in a world-readable location and point Nix at it:
+  The configuration builds that bundle on every switch (`system.activationScripts.extraActivation` in `darwin/darwin-configuration.nix`): the nixpkgs public CAs plus every `/etc/nix/certs/*-root.crt`. The employer's root is not stored in this repo. Put it on the machine before the first switch:
   ```sh
   sudo mkdir -p /etc/nix/certs
-  sudo cp /path/to/your/certificate.crt /etc/nix/certs/ca.crt
-  sudo chmod 644 /etc/nix/certs/ca.crt
+  sudo cp /path/to/employer-root.crt /etc/nix/certs/employer-root.crt
+  sudo chmod 644 /etc/nix/certs/employer-root.crt
   ```
-  Set `ssl-cert-file = /etc/nix/certs/ca.crt` in `/etc/nix/nix.conf` and `NIX_SSL_CERT_FILE` (plus `NIX_GIT_SSL_CAINFO`, if needed) in `/Library/LaunchDaemons/org.nixos.nix-daemon.plist`, then reload the daemon:
+  The file must be world-readable and live outside your home directory, because the build users (`_nixbld*`) cannot read your home and nixpkgs silently falls back to its own CA list. The configuration points `ssl-cert-file` in `nix.conf` and `NIX_SSL_CERT_FILE` / `NIX_GIT_SSL_CAINFO` of the daemon at `/etc/nix/certs/ca.crt`, so nothing needs editing by hand.
+
+  Before the first switch with this configuration (or when you cannot switch), build the bundle once by hand and restart the daemon:
   ```sh
-  sudo launchctl bootout system/org.nixos.nix-daemon
-  sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+  cat "$(nix build nixpkgs#cacert --no-link --print-out-paths)/etc/ssl/certs/ca-bundle.crt" \
+      /etc/nix/certs/employer-root.crt | sudo tee /etc/nix/certs/ca.crt > /dev/null
+  sudo chmod 644 /etc/nix/certs/ca.crt
+  sudo launchctl kickstart -k system/org.nixos.nix-daemon
   ```
+  Check it with `nix flake metadata github:nixos/nixpkgs`, which should print no certificate warnings.
 
 ## References
 

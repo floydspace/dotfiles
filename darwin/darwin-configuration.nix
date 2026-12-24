@@ -54,9 +54,32 @@
   # Enable TouchID for sudo authentication
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # A corporate network can re-sign HTTPS with its own root CA, while other networks use public
+  # CAs. Nix trusts one bundle, so build it on every switch from the public CAs plus any company
+  # roots kept on this machine as /etc/nix/certs/<name>-root.crt (not in this repo).
+  system.activationScripts.extraActivation.text = ''
+    mkdir -p /etc/nix/certs
+    {
+      cat ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt
+      for root in /etc/nix/certs/*-root.crt; do
+        if [ -f "$root" ]; then echo; cat "$root"; fi
+      done
+    } > /etc/nix/certs/ca.crt.new
+    chmod 644 /etc/nix/certs/ca.crt.new
+    mv /etc/nix/certs/ca.crt.new /etc/nix/certs/ca.crt
+  '';
+
   nix = {
     package = pkgs.nix;
-    settings.experimental-features = "nix-command flakes";
+    settings = {
+      experimental-features = "nix-command flakes";
+      ssl-cert-file = "/etc/nix/certs/ca.crt";
+    };
+    # The daemon reads these instead of the setting above
+    envVars = {
+      NIX_SSL_CERT_FILE = "/etc/nix/certs/ca.crt";
+      NIX_GIT_SSL_CAINFO = "/etc/nix/certs/ca.crt";
+    };
     gc = {
       automatic = true;
       interval.Day = 7;
