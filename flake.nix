@@ -44,6 +44,8 @@
         inputs.nix-packages.overlays.default
         # Use the nightly channel of T3 Code
         (final: prev: { t3code = prev.t3code.override { channel = "nightly"; }; })
+        # Captains custom frontend for T3 Code (macOS only, used by darwin/modules/ai-tools.nix)
+        (final: _prev: { t3code-captains = final.callPackage ./darwin/packages/t3code-captains.nix { }; })
       ];
 
       vars = {

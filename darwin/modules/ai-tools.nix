@@ -12,11 +12,14 @@
 
 {
   home-manager.users.${vars.user} = {
+    imports = [ ./t3code-desktop-settings.nix ];
+
     home.packages = with pkgs; [
       # github-copilot-app # Disabled by corporate admin
       opencode
       opencode-desktop
       t3code
+      t3code-captains
     ];
 
     # The t3 package is installed above; Home Manager only manages its settings.
@@ -32,6 +35,15 @@
             enabled = true;
             usageAccess = "allowed";
           };
+        };
+      };
+      # Captains custom frontend. T3 Code resolves the saved directory at startup and
+      # skips it unless it is the resolved path, so this must be the store path, not
+      # a symlink. Remove this and t3code-captains from home.packages to go back to
+      # the bundled frontend.
+      desktopSettings = {
+        customFrontend = {
+          directory = "${pkgs.t3code-captains}/share/t3code-captains";
         };
       };
     };
