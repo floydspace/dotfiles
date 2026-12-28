@@ -16,6 +16,7 @@
 
     home.packages = with pkgs; [
       # github-copilot-app # Disabled by corporate admin
+      github-copilot-cli
       opencode
       opencode-desktop
       t3code
@@ -79,6 +80,4 @@
       --add "${pkgs.t3code}/Applications/T3 Code (Beta).app" \
       --replacing "T3 Code (Beta)" || true
   '';
-
-  homebrew.casks = [ "copilot-cli" ];
 }
