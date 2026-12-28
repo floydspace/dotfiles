@@ -23,11 +23,9 @@ let
   # Like install.sh, use the matching patch if available or fall back to the
   # newest older one. Each pin pairs an upstream patch with its own source tag.
   pins = {
-    # Patch rebased locally in ./patches; upstream Captains has none for this version yet.
-    "0.1.18-nightly.20261224.6720" = {
-      sourceHash = "sha256-gzRYymA+tSBYu8m+vjsmOwgQOFr1ENiukcayqk1yWeA=";
-      depsHash = "sha256-Uvj5ye7otWw22T0WZt8Tu1QRXm4E4DJJNTTlzlQkrVs=";
-      patch = ./patches/0.1.18-nightly.20261224.6720.patch;
+    "0.1.18" = {
+      sourceHash = "sha256-XZCFcfX3hXEYxmWjqo+18tLf/pGuvkUye1K8WXK9L04=";
+      depsHash = "sha256-jdB2vr6y5a+7HOGeqBgiJ0xUC4uQhhZShCF3ud530ro=";
     };
     "0.1.18-nightly.20261223.6652" = {
       sourceHash = "sha256-4k8ZIPCFZ+z34tvqTJzgNVSzZAKY67veCiN+KJpvqzA=";
@@ -47,8 +45,8 @@ let
   captains = fetchFromGitHub {
     owner = "SoulSniper-V2";
     repo = "captains";
-    rev = "e39f79d6cf2faf1b10d7b90a40256ab19ae5c71d";
-    hash = "sha256-a09qPx0YSDboCeQVL7IhLflGsxRToRyqI7Px5XjTb6U=";
+    rev = "5196570ea0725d8d9931cdcb8a0ff670dafd5491";
+    hash = "sha256-WoeqdIz6J+yGiTxABcJKi0VNlPnUVHJ80ODzuEJhljE=";
   };
 in
 lib.warnIf (version != desktopVersion)

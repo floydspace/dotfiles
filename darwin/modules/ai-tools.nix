@@ -76,8 +76,8 @@
   system.activationScripts.postActivation.text = ''
     echo "pinning T3 Code to the Dock..." >&2
     sudo -u ${vars.user} -H ${pkgs.dockutil}/bin/dockutil \
-      --add "${pkgs.t3code}/Applications/T3 Code (Nightly).app" \
-      --replacing "T3 Code (Nightly)" || true
+      --add "${pkgs.t3code}/Applications/T3 Code (Beta).app" \
+      --replacing "T3 Code (Beta)" || true
   '';
 
   homebrew.casks = [ "copilot-cli" ];
