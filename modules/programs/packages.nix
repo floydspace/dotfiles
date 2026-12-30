@@ -15,5 +15,29 @@
     t3code
   ];
 
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    # Libraries for T3's downloaded Chromium (t3 browser setup)
+    libraries = with pkgs; [
+      glib
+      nspr
+      nss
+      atk
+      at-spi2-atk
+      at-spi2-core
+      dbus
+      expat
+      libgbm
+      libxkbcommon
+      udev
+      alsa-lib
+      libx11
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxrandr
+      libxcb
+    ];
+  };
 }
