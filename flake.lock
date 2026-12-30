@@ -69,11 +69,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798449814,
-        "narHash": "sha256-1KNiWJes2AIiSwvxcdqI3wYyiuPkdCZ29ZHa5+rMqO4=",
+        "lastModified": 1798578348,
+        "narHash": "sha256-bqHqazgMp+EDQ58iyCDiUd1V8dEb7qOUDrQ/pX+JnNU=",
         "owner": "floydspace",
         "repo": "nix-packages",
-        "rev": "244d731ed97be77db9ae8957fc4307b8ef3afb79",
+        "rev": "1eefd8fb62e54028469a26e4f9ad578350f2390c",
         "type": "github"
       },
       "original": {
