@@ -42,6 +42,11 @@
     let
       overlays = [
         inputs.nix-packages.overlays.default
+        # Use the nightly channel of T3 Code; the Captains frontend is pinned to the same version
+        (final: prev: {
+          t3code = prev.t3code.override { channel = "nightly"; };
+          t3code-captains = prev.t3code-captains.override { t3code = final.t3code; };
+        })
         # The Mini already uses nixpkgs-stable, so this is a no-op there; on Darwin it avoids
         # unstable's gitstatus dependency build failure until nixpkgs fixes #608442.
         (final: _prev: {
