@@ -16,7 +16,7 @@
     home.packages = [ pkgs.devenv ];
 
     programs.zsh.initContent = ''
-      eval "$(${pkgs.devenv}/bin/devenv hook zsh)"
+      eval "$(${pkgs.devenv}/bin/devenv hook zsh -- --no-reload)"
     '';
   };
 }
