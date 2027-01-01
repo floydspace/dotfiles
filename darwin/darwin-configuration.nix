@@ -12,7 +12,7 @@
 { inputs, pkgs, vars, ... }:
 
 {
-  imports = (import ./modules);
+  imports = (import ../modules/shell) ++ (import ./modules);
 
   users.users.${vars.user} = {
     home = "/Users/${vars.user}";

@@ -1,10 +1,11 @@
 #
-#  AI tools for the MacBook M2 Pro
+#  AI tools
 #
 #  flake.nix
 #   └─ ./darwin
-#       ├─ m2pro.nix
+#       ├─ <host>.nix
 #       └─ ./modules
+#           ├─ default.nix
 #           └─ ai-tools.nix *
 #
 

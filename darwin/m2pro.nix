@@ -10,8 +10,6 @@
 { pkgs, vars, ... }:
 
 {
-  imports = [ ./modules/ai-tools.nix ];
-
   # Set the primary user for this device
   system.primaryUser = "victor";
 

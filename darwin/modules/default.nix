@@ -10,6 +10,7 @@
 #
 
 [
+  ./ai-tools.nix
   ./alacritty.nix
   ./iterm2.nix
   ./kitty.nix

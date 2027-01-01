@@ -12,6 +12,8 @@
 { pkgs, vars, ... }:
 
 {
+  imports = import ../modules/shell;
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   programs.zsh.enable = true;
@@ -23,7 +25,7 @@
     shell = pkgs.zsh;
   };
 
-  home-manager.users.${vars.user} = { pkgs, ... }: {
+  home-manager.users.${vars.user} = {
     programs.zsh.enable = true;
     programs.home-manager.enable = true;
 
