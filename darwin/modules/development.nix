@@ -21,10 +21,12 @@
     ];
     
     programs.zsh.initContent = ''
-      # FNM (Fast Node Manager)
-      # --use-on-cd: switch on cd, reverts to default outside version-file dirs
-      # --version-file-strategy=recursive: look in parent dirs for .nvmrc/.node-version
-      eval "$(fnm env --use-on-cd --version-file-strategy=recursive)"
+      # Let devenv manage Node inside its shells.
+      if [[ -z "''${DEVENV_ROOT:-}" ]]; then
+        # --use-on-cd: switch on cd, reverts to default outside version-file dirs
+        # --version-file-strategy=recursive: look in parent dirs for .nvmrc/.node-version
+        eval "$(fnm env --use-on-cd --version-file-strategy=recursive)"
+      fi
       
       # Pyenv initialization
       export PYENV_ROOT="$HOME/.pyenv"
