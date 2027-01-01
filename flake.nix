@@ -42,8 +42,11 @@
     let
       overlays = [
         inputs.nix-packages.overlays.default
-        # Captains custom frontend for T3 Code (macOS only, used by darwin/modules/ai-tools.nix)
-        (final: _prev: { t3code-captains = final.callPackage ./darwin/packages/t3code-captains.nix { }; })
+        # The Mini already uses nixpkgs-stable, so this is a no-op there; on Darwin it avoids
+        # unstable's gitstatus dependency build failure until nixpkgs fixes #608442.
+        (final: _prev: {
+          gitstatus = inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}.gitstatus;
+        })
       ];
 
       vars = {

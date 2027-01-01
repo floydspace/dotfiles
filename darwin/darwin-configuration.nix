@@ -74,6 +74,9 @@
     settings = {
       experimental-features = "nix-command flakes";
       ssl-cert-file = "/etc/nix/certs/ca.crt";
+      # Public cache of floydspace/nix-packages (pnpm dependencies of t3code-captains)
+      extra-substituters = [ "https://floydspace.cachix.org" ];
+      extra-trusted-public-keys = [ "floydspace.cachix.org-1:K0+P0JJ1NCatMSNOWIZl/2/liXr3Zo4uts8kzbqgPmo=" ];
     };
     # The daemon reads these instead of the setting above
     envVars = {
