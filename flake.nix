@@ -59,6 +59,13 @@
             config.allowUnfree = true;
           }).github-copilot-cli;
         })
+        # T3 Code requires Codex >= 0.159.0, while nixpkgs stable ships 0.146.0.
+        (final: _prev: {
+          codex = (import inputs.nixpkgs {
+            system = final.stdenv.hostPlatform.system;
+            config.allowUnfree = true;
+          }).codex;
+        })
       ];
 
       vars = {
