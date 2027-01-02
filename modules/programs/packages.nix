@@ -10,7 +10,8 @@
     wget
     htop
     tcpdump
-    # TODO(mini): move opencode/t3code to Home Manager packages (like darwin/modules/ai-tools.nix)
+    # TODO(mini): move AI tools to Home Manager packages (like darwin/modules/ai-tools.nix)
+    github-copilot-cli
     opencode
     t3code
   ];

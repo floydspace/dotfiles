@@ -52,6 +52,13 @@
         (final: _prev: {
           gitstatus = inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}.gitstatus;
         })
+        # Use the same unstable Copilot CLI version on all hosts, including the stable mini.
+        (final: _prev: {
+          github-copilot-cli = (import inputs.nixpkgs {
+            system = final.stdenv.hostPlatform.system;
+            config.allowUnfree = true;
+          }).github-copilot-cli;
+        })
       ];
 
       vars = {
