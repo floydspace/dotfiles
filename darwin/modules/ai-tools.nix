@@ -17,6 +17,7 @@
 
     home.packages = with pkgs; [
       # github-copilot-app # Disabled by corporate admin
+      # codex # Also disallowed by corporate policy
       github-copilot-cli
       opencode
       opencode-desktop

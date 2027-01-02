@@ -11,6 +11,7 @@
     htop
     tcpdump
     # TODO(mini): move AI tools to Home Manager packages (like darwin/modules/ai-tools.nix)
+    codex
     github-copilot-cli
     opencode
     t3code
